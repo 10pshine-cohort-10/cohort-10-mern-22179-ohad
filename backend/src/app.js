@@ -1,6 +1,9 @@
 import express from "express"
 import cors from "cors"
 import cookieParser from "cookie-parser"
+import errorHandler from "./middlewares/errorhandler.js";
+import pinoHttp from "pino-http"
+import logger from "./config/logger.js";
 
 const app = express()
 
@@ -14,5 +17,8 @@ app.use(express.json({limit : "16kb"})) //server json mai data accept krega ab
 app.use(express.urlencoded({extended :true , limit : "16kb"}))
 app.use(express.static("public"))
 app.use(cookieParser())
+
+app.use(pinoHttp({ logger }));
+app.use(errorHandler)
 
 export default app;
