@@ -1,9 +1,10 @@
 import express from "express"
 import cors from "cors"
 import cookieParser from "cookie-parser"
-import errorHandler from "./middlewares/errorhandler.js";
+import 'dotenv/config';
 import pinoHttp from "pino-http"
 import logger from "./config/logger.js";
+import errorHandler from "./middlewares/errorhandler.js";
 
 const app = express()
 
