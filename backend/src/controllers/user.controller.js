@@ -1,7 +1,8 @@
-import asyncHandler from "../utils/asyncHandler";
+import asyncHandler from "../utils/asyncHandler.js";
 import { ApiError } from "../utils/ApiError.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
-import User from "../models/user.model.js";
+import { User } from "../models/user.model.js";
+import { uploadOnCloudinary } from "../utils/fileUpload.js";
 
 const options = {
     httpOnly: true,
@@ -52,8 +53,11 @@ const registerUser = asyncHandler(async (req, res) => {
 
     //upload avatar and image 
 
-    const avatarLocalPath = req.file.path
-    // const coverImageLocalPath = req.files?.coverImage[0]?.path
+    let avatarLocalPath;
+
+    if (req.file && req.file.path) {
+        avatarLocalPath = req.file.path
+    }
 
     if (!avatarLocalPath) {
         throw new ApiError(409, "avatar is required")
@@ -89,4 +93,4 @@ const registerUser = asyncHandler(async (req, res) => {
 
 })
 
-export {registerUser}
+export { registerUser }
