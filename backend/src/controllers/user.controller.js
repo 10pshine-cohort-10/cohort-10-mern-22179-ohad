@@ -95,13 +95,13 @@ const registerUser = asyncHandler(async (req, res) => {
 
 const loginUser = asyncHandler(async (req, res) => {
 
-    const {email, password } = req.body
+    const { email, password } = req.body
 
     if (!email) {
         throw new ApiError(400, "email is required")
     }
 
-    const user = await User.findOne({email})
+    const user = await User.findOne({ email })
 
     if (!user) {
         throw new ApiError(404, "user doesnot exist")
@@ -132,4 +132,30 @@ const loginUser = asyncHandler(async (req, res) => {
 
 })
 
-export { registerUser, loginUser }
+const logoutUser = asyncHandler(async (req, res) => {
+
+    const userId = req.user._id
+
+    await User.findOneAndUpdate(
+        userId,
+        {
+            $unset: {
+                refreshToken: 1
+            }
+        }
+    )
+
+    return res.status(200)
+        .clearCookie("accessToken", options)
+        .clearCookie("refreshToken", options)
+        .json(
+            new ApiResponse(
+                200,
+                {},
+                "user logged out successfully"
+            )
+        )
+
+})
+
+export { registerUser, loginUser, logoutUser }
