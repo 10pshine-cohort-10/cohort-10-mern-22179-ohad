@@ -4,7 +4,7 @@ import cookieParser from "cookie-parser"
 import 'dotenv/config';
 import pinoHttp from "pino-http"
 import logger from "./config/logger.js";
-import errorHandler from "./middlewares/errorhandler.js";
+import errorHandler from "./middlewares/errorHandler.js";
 
 const app = express()
 
@@ -25,5 +25,6 @@ app.use(errorHandler)
 import userRouter from "./routes/user.routes.js"
 
 app.use("/api/v1/users", userRouter)
+app.use(errorHandler)
 
 export default app;
