@@ -158,4 +158,20 @@ const logoutUser = asyncHandler(async (req, res) => {
 
 })
 
-export { registerUser, loginUser, logoutUser }
+const getUser = asyncHandler(async (req, res) => {
+
+    const user = req.user
+    console.log(user)
+
+    return res.status(200)
+    .json(
+        new ApiResponse(
+            200,
+            user,
+            "user fetched successfully."
+        )
+    )
+
+})
+
+export { registerUser, loginUser, logoutUser, getUser }
