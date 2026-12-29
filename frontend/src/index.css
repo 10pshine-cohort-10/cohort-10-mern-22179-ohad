@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@theme {
+  --color-paper: #faf9f6;
+  --color-ink: #23211f;
+  --color-muted: #59554e;
+  --color-line: #e6e2da;
+  --color-lavender: #e8e0fa;
+  --color-purple: #674694;
+  --font-display: Georgia, Cambria, "Times New Roman", serif;
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-purple;
+  }
+}
+
+@layer components {
+  .page-width {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .button-primary {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-purple;
+  }
+}
