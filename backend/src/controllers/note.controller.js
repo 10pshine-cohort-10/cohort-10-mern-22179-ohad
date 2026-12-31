@@ -44,8 +44,8 @@ const deleteNote = asyncHandler(async (req, res) => {
 
     if (!note) {
         throw new ApiError(
-            401,
-            "Unauthorized access."
+            404,
+            "Note not found."
         )
     }
 
@@ -114,7 +114,7 @@ const toggleArchive = asyncHandler(async (req, res) => {
     })
 
     if (!note) {
-        throw new ApiError(401, "Note not found.")
+        throw new ApiError(404, "Note not found.")
     }
 
     note.isArchived = !note.isArchived
