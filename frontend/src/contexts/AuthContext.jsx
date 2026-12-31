@@ -54,6 +54,7 @@ export const AuthProvider = ({ children }) => {
                     credentials: "include"
                 })
         } catch {
+            throw new Error("Could not log out. Try again.")
         } finally {
             setUser(null);
         }
