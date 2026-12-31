@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
+import { useAuth } from '../contexts/AuthContext'
 
 export default function LoginPage() {
 
@@ -12,7 +13,8 @@ export default function LoginPage() {
     const [showPassword, setShowPassword] = useState(false)
     const [error, setError] = useState("")
     const [loading, setLoading] = useState(false)
-    const [success, setSuccess] = useState(false)
+    const {setUser} = useAuth();
+    const navigate = useNavigate()
 
     function validateForm() {
 
@@ -33,7 +35,6 @@ export default function LoginPage() {
             return
         }
 
-        setSuccess(false)
         const apiUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, "")
 
         if (!apiUrl) {
@@ -56,13 +57,9 @@ export default function LoginPage() {
                 setError(data?.message || "Could not log in. Please try again.")
                 return
             }
+            setUser(data.data.user)
+            navigate("/dashboard")
 
-            const dashboardUrl = import.meta.env.VITE_AFTER_LOGIN_URL?.trim()
-            if (dashboardUrl) {
-                window.location.assign(dashboardUrl)
-            } else {
-                setSuccess(true)
-            }
         } catch {
             setError("Could not log in. Please try again.")
         } finally {
@@ -162,10 +159,6 @@ export default function LoginPage() {
                         >
                             Sign In
                         </button>}
-
-                    {success && (
-                        <p role="status" className="text-center text-sm text-purple">You’re logged in.</p>
-                    )}
 
                     <p className="text-center text-xs text-[#6b6b6b]">
                         New to NotesApp?{" "}
