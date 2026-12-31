@@ -23,8 +23,10 @@ app.use(pinoHttp({ logger }));
 app.use(errorHandler)
 
 import userRouter from "./routes/user.routes.js"
+import noteRouter from "./routes/note.routes.js"
 
 app.use("/api/v1/users", userRouter)
+app.use("/api/v1/notes", noteRouter)
 app.use(errorHandler)
 
 export default app;
