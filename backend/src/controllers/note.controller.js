@@ -7,7 +7,7 @@ import mongoose from "mongoose"
 const createNote = asyncHandler(async (req, res) => {
     const { content } = req.body
 
-    if (!content.trim()) {
+    if (typeof content !== "string" || !content.trim()) {
         throw new ApiError(400, "Note content is required.")
     }
 
@@ -143,7 +143,7 @@ const updateNote = asyncHandler(async (req, res) => {
 
     const { content } = req.body
 
-    if (!content.trim()) {
+    if (typeof content !== "string" || !content.trim()) {
         throw new ApiError(400, "Note content is required.")
     }
 
