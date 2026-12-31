@@ -114,7 +114,7 @@ const toggleArchive = asyncHandler(async (req, res) => {
     })
 
     if (!note) {
-        throw new ApiError(401, "Unauthorized access.")
+        throw new ApiError(401, "Note not found.")
     }
 
     note.isArchived = !note.isArchived
